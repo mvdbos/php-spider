@@ -108,7 +108,7 @@ Run with verbose output:
 ./bin/act --matrix php-versions:8.3
 ```
 
-**Note**: Do not run the full matrix locally (`--matrix php-versions:8.3,8.3,8.4,8.5`). CI handles cross-version testing automatically.
+**Note**: Do not run the full matrix locally (`--matrix php-versions:8.3,8.4,8.5,8.6`). CI handles cross-version testing automatically.
 
 ## What Gets Tested Locally
 
