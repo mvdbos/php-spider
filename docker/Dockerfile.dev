@@ -8,7 +8,7 @@
 # Run tests (vendor/ is cached in the mounted checkout):
 #   docker run --rm -v "$PWD":/work -w /work -e COMPOSER_HOME=/tmp/composer php-spider-dev \
 #     bash -c "composer install -q && ./vendor/bin/phpunit [path/to/Test.php]"
-FROM php:8.2-cli
+FROM php:8.3-cli
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libzip-dev \
     && docker-php-ext-install pcntl zip \
