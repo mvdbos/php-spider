@@ -22,6 +22,12 @@
 - **Example:** `./vendor/bin/phpunit tests/Discoverer/DiscovererSetTest.php`
 - **Example:** `find src/ -name "*.php" | xargs -n1 php -l`
 
+### No local PHP? Use the Docker dev image
+The fast commands above (`php`, `./vendor/bin/phpunit`) need a local PHP toolchain. If none is installed, use the dev image in [docker/Dockerfile.dev](../docker/Dockerfile.dev) (PHP CLI + composer, with the `pcntl` and `zip` extensions composer requires):
+- **Build once:** `docker build -t php-spider-dev -f docker/Dockerfile.dev docker/`
+- **Run tests:** `docker run --rm -v "$PWD":/work -w /work -e COMPOSER_HOME=/tmp/composer php-spider-dev bash -c "composer install -q && ./vendor/bin/phpunit [test-file]"`
+- Note: the image has no Xdebug, so coverage runs (and the 100% enforcement) still go through `./bin/check`; building/checking the image is not a replacement for `./bin/check`
+
 ### Mandatory Validation Before Commits and PRs
 - **ALWAYS run `./bin/check` before EVERY commit and before creating/updating ANY pull request**
 - This is the **single source of truth** for validation
@@ -32,10 +38,12 @@
 
 ### Validation Commands Reference
 ```bash
-# FAST: During development iterations (multiple times)
+# FAST: During development iterations (multiple times; need local PHP)
 ./vendor/bin/phpunit                    # All tests, no coverage
 ./vendor/bin/phpunit tests/SomeTest.php # Specific test file
 php -l src/SomeFile.php                 # Syntax check (optional, no deps)
+
+# FAST without local PHP: see "No local PHP? Use the Docker dev image" above
 
 # MANDATORY: Before EVERY commit and PR
 ./bin/check                             # Full CI validation (required before commit/PR)

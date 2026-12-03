@@ -1,0 +1,16 @@
+# Dev image for the quick test loop on machines without a local PHP toolchain.
+# The full CI validation (./bin/check) does NOT need this image; it runs via
+# nektos/act on its own image (see .actrc).
+#
+# Build (once):
+#   docker build -t php-spider-dev -f docker/Dockerfile.dev docker/
+#
+# Run tests (vendor/ is cached in the mounted checkout):
+#   docker run --rm -v "$PWD":/work -w /work -e COMPOSER_HOME=/tmp/composer php-spider-dev \
+#     bash -c "composer install -q && ./vendor/bin/phpunit [path/to/Test.php]"
+FROM php:8.2-cli
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libzip-dev \
+    && docker-php-ext-install pcntl zip \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
