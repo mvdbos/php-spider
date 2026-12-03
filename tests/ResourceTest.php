@@ -98,7 +98,7 @@ class ResourceTest extends TestCase
         $this->assertEquals('http://redirected.com/final', $resource->getEffectiveUri());
     }
 
-    public function testGetEffectiveUriWithEmptyRedirectHistory()
+    public function testEffectiveUriWithEmptyRedirects()
     {
         // When redirect history header is empty, should return original URI
         $resource = ResourceBuilder::create()

@@ -143,7 +143,7 @@ class ExternalRedirectFilterTest extends TestCase
         $this->assertFalse($filter->match($resource));
     }
 
-    public function testExternalRedirectWithSubdomainsEnabled()
+    public function testExternalRedirectWithSubdomains()
     {
         // External redirect should still be filtered even with allowSubDomains enabled
         $resource = ResourceBuilder::create()

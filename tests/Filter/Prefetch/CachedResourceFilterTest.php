@@ -50,7 +50,7 @@ class CachedResourceFilterTest extends TestCase
         }
     }
 
-    public function testMatchReturnsFalseWhenFileDoesNotExist()
+    public function testMatchFalseWhenFileMissing()
     {
         $filter = new CachedResourceFilter($this->testCacheDir, $this->testSpiderId, 3600);
         $uri = new Uri('http://example.com/page.html');
@@ -58,7 +58,7 @@ class CachedResourceFilterTest extends TestCase
         $this->assertFalse($filter->match($uri));
     }
 
-    public function testMatchReturnsTrueWhenFileExistsAndIsFresh()
+    public function testMatchTrueWhenFileExistsFresh()
     {
         $filter = new CachedResourceFilter($this->testCacheDir, $this->testSpiderId, 3600);
         $uri = new Uri('http://example.com/page.html');
@@ -116,7 +116,7 @@ class CachedResourceFilterTest extends TestCase
         $this->assertTrue($filter->match($uri));
     }
 
-    public function testMatchHandlesDirectoryWithTrailingSlash()
+    public function testMatchDirectoryTrailingSlash()
     {
         $filter = new CachedResourceFilter($this->testCacheDir, $this->testSpiderId, 3600);
         $uri = new Uri('http://example.com/subdir/');
@@ -127,7 +127,7 @@ class CachedResourceFilterTest extends TestCase
         $this->assertTrue($filter->match($uri));
     }
 
-    public function testMatchHandlesSpecialCharactersInFilename()
+    public function testMatchSpecialCharactersInFilename()
     {
         $filter = new CachedResourceFilter($this->testCacheDir, $this->testSpiderId, 3600);
         $uri = new Uri('http://example.com/file with spaces.html');
@@ -172,7 +172,7 @@ class CachedResourceFilterTest extends TestCase
         $this->assertFalse($filter->match($uri));
     }
 
-    public function testConstructorHandlesTrailingSlashInBasePath()
+    public function testConstructorTrailingSlashInBasePath()
     {
         // Test that constructor properly handles basePath with trailing slash
         $basePathWithSlash = $this->testCacheDir . DIRECTORY_SEPARATOR;
@@ -187,7 +187,7 @@ class CachedResourceFilterTest extends TestCase
     }
 
 
-    public function testConstructorThrowsExceptionForNegativeMaxAge()
+    public function testConstructorThrowsOnNegativeMaxAge()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage('maxAgeSeconds must be greater than or equal to 0');
@@ -204,7 +204,7 @@ class CachedResourceFilterTest extends TestCase
         $this->assertTrue($filter->match($uri));
     }
 
-    public function testPersistedResourceCanBeFoundByCacheFilter()
+    public function testPersistedResourceFoundByCache()
     {
         $handler = new FileSerializedResourcePersistenceHandler($this->testCacheDir);
         $handler->setSpiderId($this->testSpiderId);

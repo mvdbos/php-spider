@@ -437,13 +437,13 @@ class SpiderTest extends TestCase
         $this->assertSame($this->spider, $result, 'Should return $this for chaining');
     }
 
-    public function testEnablePolitenessPolicyWithDefaultDelay()
+    public function testPolitenessPolicyDefaultDelay()
     {
         $result = $this->spider->enablePolitenessPolicy();
         $this->assertSame($this->spider, $result, 'Should return $this for chaining');
     }
 
-    public function testSetPersistenceHandlerWithMockDownloader()
+    public function testSetPersistenceHandlerMockDownloader()
     {
         $handler = $this->getMockBuilder('VDB\Spider\PersistenceHandler\PersistenceHandlerInterface')->getMock();
         
@@ -471,7 +471,7 @@ class SpiderTest extends TestCase
         $this->assertSame($spider, $result, 'Should return $this for chaining');
     }
 
-    public function testEnablePolitenessPolicyWithMockDownloader()
+    public function testPolitenessPolicyMockDownloader()
     {
         $mockDispatcher = $this->getMockBuilder('Symfony\Component\EventDispatcher\EventDispatcherInterface')->getMock();
         $mockDispatcher->expects($this->once())
