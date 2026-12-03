@@ -14,7 +14,7 @@
         "source": "https://github.com/matthijsvandenbos/php-spider"
     },
     "require": {
-        "php": ">=8.2",
+        "php": ">=8.3",
         "ext-dom": "*",
         "ext-pcntl": "*",
         "guzzlehttp/guzzle": "^6.0||^7.0||^8.0",
