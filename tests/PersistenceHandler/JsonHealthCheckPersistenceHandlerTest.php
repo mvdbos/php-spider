@@ -207,7 +207,7 @@ class JsonHealthCheckPersistenceHandlerTest extends TestCase
         $this->assertEquals(0, $this->handler->count());
     }
 
-    public function testExistingOutputFileDoesNotContributeToInMemoryCount(): void
+    public function testOutputFileNotCountedInMemory(): void
     {
         $jsonFile = $this->tmpDir . '/test-spider_health_check.json';
         file_put_contents($jsonFile, '[{"uri":"http://example.com/previous"}]');
@@ -222,7 +222,7 @@ class JsonHealthCheckPersistenceHandlerTest extends TestCase
         $this->assertCount(1, json_decode(file_get_contents($jsonFile), true));
     }
 
-    public function testChangingSpiderIdKeepsInMemoryResultsAndChangesOutputFile(): void
+    public function testChangingSpiderIdChangesOutputFile(): void
     {
         $this->handler->persist(
             new Resource(new DiscoveredUri('http://example.com/first', 0), new Response(200, [], 'First'))
@@ -278,7 +278,7 @@ class JsonHealthCheckPersistenceHandlerTest extends TestCase
         }
     }
 
-    public function testWriteToFileHandlesFailureWithInvalidDirectory()
+    public function testWriteToFileFailsWithBadDirectory()
     {
         // Test write failure by making the directory read-only after creation
         // This prevents writing the JSON file
@@ -339,7 +339,7 @@ class JsonHealthCheckPersistenceHandlerTest extends TestCase
         $method->invoke($handler);
     }
 
-    public function testWriteToFileHandlesFailureByMockingFilePutContents()
+    public function testWriteToFileFailsOnPutContentsError()
     {
         // Test by trying to write to a path inside a regular file (not a directory)
         // This will fail for all users including root

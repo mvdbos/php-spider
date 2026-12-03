@@ -99,7 +99,7 @@ class XpathExpressionDiscovererTest extends DiscovererTestCase
         $this->executeDiscoverer($discoverer);
     }
 
-    public function testDiscoverWithAnchorFollowedByDescendant()
+    public function testDiscoverAnchorWithDescendant()
     {
         $this->expectException(InvalidArgumentException::class);
         $this->expectExceptionMessage("must target anchor ('a') elements");

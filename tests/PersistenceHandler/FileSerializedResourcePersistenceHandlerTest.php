@@ -74,7 +74,7 @@ class FileSerializedResourcePersistenceHandlerTest extends TestCase
         }
     }
 
-    public function testPersistsEncodedFilenameUsingExistingLayout()
+    public function testPersistsEncodedFilename()
     {
         $resource = new Resource(
             new DiscoveredUri('http://example.com/nested/a%20b.html', 0),
@@ -156,7 +156,7 @@ class FileSerializedResourcePersistenceHandlerTest extends TestCase
         $this->assertEquals(2, $this->handler->count());
     }
 
-    public function testOverwritingFileDoesNotIncreaseStoredEntryCount(): void
+    public function testOverwriteKeepsStoredEntryCount(): void
     {
         $this->assertSame(0, $this->handler->count());
 
@@ -171,7 +171,7 @@ class FileSerializedResourcePersistenceHandlerTest extends TestCase
         $this->assertSame(1, $this->handler->count());
     }
 
-    public function testCountingAfterRepeatedWritesCountsStoredFiles(): void
+    public function testCountAfterRepeatedWrites(): void
     {
         $this->handler->persist(
             new Resource(new DiscoveredUri('http://example.com/same.html', 0), new Response(200, [], 'First'))
@@ -183,7 +183,7 @@ class FileSerializedResourcePersistenceHandlerTest extends TestCase
         $this->assertSame(1, $this->handler->count());
     }
 
-    public function testCountIncludesFilesAlreadyInSelectedNamespace(): void
+    public function testCountIncludesFilesInNamespace(): void
     {
         $existingFile = $this->persistenceRootPath . 'example.com/existing.html';
         mkdir(dirname($existingFile), 0777, true);
@@ -192,7 +192,7 @@ class FileSerializedResourcePersistenceHandlerTest extends TestCase
         $this->assertSame(1, $this->handler->count());
     }
 
-    public function testSwitchingSpiderIdsResetsCountAndIteratorNamespace(): void
+    public function testSwitchingSpiderIdsResetsState(): void
     {
         $otherSpiderId = 'spider-UT-other-' . uniqid();
         $otherSpiderPath = sys_get_temp_dir() . DIRECTORY_SEPARATOR . $otherSpiderId;
@@ -230,7 +230,7 @@ class FileSerializedResourcePersistenceHandlerTest extends TestCase
         }
     }
 
-    public function testRewindingAfterCompletedWritesIteratesCurrentFiles(): void
+    public function testRewindAfterWritesIteratesFiles(): void
     {
         $this->handler->persist(
             new Resource(new DiscoveredUri('http://example.com/first.html', 0), new Response(200, [], 'First'))
@@ -244,7 +244,7 @@ class FileSerializedResourcePersistenceHandlerTest extends TestCase
         $this->assertCount(2, iterator_to_array($this->handler));
     }
 
-    public function testExistingFileAtDownloadLimitStopsSpiderBeforeFetching(): void
+    public function testExistingFileAtLimitStopsSpider(): void
     {
         $this->handler->persist(
             new Resource(new DiscoveredUri('http://example.com/page.html', 0), new Response(200, [], 'Cached'))
@@ -260,7 +260,7 @@ class FileSerializedResourcePersistenceHandlerTest extends TestCase
         $this->assertSame(1, $this->handler->count());
     }
 
-    public function testIndependentCrawlsShareCachedDiscoveredResourcesWithFreshHandlers(): void
+    public function testCrawlsShareCachedResources(): void
     {
         $spiderId = 'spider-UT';
         $seedUri = 'http://example.com/start.html';
