@@ -30,7 +30,7 @@ The easiest way to install PHP-Spider is with [composer](https://getcomposer.org
 $ composer require vdb/php-spider
 ```
 
-PHP-Spider supports PHP 8.3 up to and including PHP 8.5 (all versions are tested in CI). The `ext-dom` and `ext-pcntl` extensions are required.
+PHP-Spider supports PHP 8.3 up to and including PHP 8.6 (all versions are tested in CI). The `ext-dom` and `ext-pcntl` extensions are required.
 
 Usage
 -----
